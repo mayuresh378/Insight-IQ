@@ -385,177 +385,515 @@ header[data-testid="stHeader"] { display: none; }
     50% { transform: translateY(8px); opacity: 0.3; }
 }
 
-/* ── Feature Showcase ── */
+/* ═══════════════════════════════════
+   FEATURE SHOWCASE — CINEMATIC
+   ═══════════════════════════════════ */
 .features-section {
-    padding-top: 7rem;
-}
-.features-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-}
-.feature-card {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 2rem;
-    align-items: center;
-    padding: 2.5rem;
-    border-radius: 34px;
+    padding: 8rem 0 0;
     position: relative;
 }
-.feature-card.reversed {
-    grid-template-columns: 0.9fr 1.1fr;
+
+/* ── Ambient glow per scene ── */
+.feature-scene {
+    position: relative;
+    padding: 6rem 4rem;
+    margin-bottom: 3rem;
+    border-radius: 48px;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
 }
-.feature-content {
-    position: relative; z-index: 2;
+.feature-scene-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(100px);
 }
-.feature-label {
-    font-size: 0.75rem;
+.feature-scene-glow-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%);
+    top: -150px; left: -100px;
+    animation: orbFloat 25s ease-in-out infinite;
+}
+.feature-scene-glow-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,92,246,0.06), transparent 70%);
+    bottom: -100px; right: -50px;
+    animation: orbFloat 20s ease-in-out infinite -8s;
+}
+.feature-scene-glow-3 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(59,130,246,0.05), transparent 70%);
+    top: 30%; right: 20%;
+    animation: orbFloat 22s ease-in-out infinite -4s;
+}
+
+/* ── Alternating layout ── */
+.feature-scene:nth-child(odd) {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+.feature-scene:nth-child(even) {
+    background: linear-gradient(225deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+
+.feature-scene-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+.feature-scene:nth-child(even) .feature-scene-inner {
+    direction: rtl;
+}
+.feature-scene:nth-child(even) .feature-scene-inner > * {
+    direction: ltr;
+}
+
+/* ── Content side ── */
+.feature-scene-content {
+    position: relative;
+    z-index: 2;
+}
+.feature-scene-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.6rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 1rem;
+    color: rgba(255,255,255,0.3);
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    margin-bottom: 1.5rem;
 }
-.feature-title {
+.feature-scene-badge-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #4f91ff;
+    box-shadow: 0 0 12px rgba(79,145,255,0.3);
+}
+.feature-scene-title {
     font-family: 'DM Serif Display', Georgia, serif;
-    font-size: clamp(2.2rem, 3.2vw, 3rem);
-    line-height: 1.05;
+    font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+    line-height: 1.02;
     color: #fff;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.04em;
+    font-weight: 400;
 }
-.feature-desc {
+.feature-scene-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, #7ab7ff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.feature-scene-desc {
     font-size: 1rem;
     line-height: 1.85;
-    color: rgba(255,255,255,0.72);
-    margin-bottom: 1.7rem;
-    max-width: 42rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2rem;
+    max-width: 480px;
 }
-.feature-list li {
-    color: rgba(255,255,255,0.68);
-}
-.feature-visual {
-    position: relative;
-    min-height: 320px;
-}
-.feature-glass-box {
-    padding: 2rem;
-    height: 100%;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 28px;
-    backdrop-filter: blur(24px);
-}
-.feature-visual-title {
+.feature-scene-quote {
     font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 1rem;
-    color: rgba(255,255,255,0.76);
-    margin-bottom: 1.1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+    border-left: 2px solid rgba(79,145,255,0.2);
+    padding-left: 1.5rem;
+    margin-top: 2rem;
 }
-.feature-visual-line {
-    height: 3px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 999px;
-    margin-bottom: 0.9rem;
+.feature-scene-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+.feature-scene-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+}
+.feature-scene-item-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: rgba(79,145,255,0.1);
+    color: #7ab7ff;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* ── Visual side ── */
+.feature-scene-visual {
+    position: relative;
+    z-index: 2;
+}
+.feature-scene-card {
+    padding: 2.5rem;
+    border-radius: 32px;
+    background: rgba(10,15,30,0.45);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 40px 80px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(255,255,255,0.02) inset;
+}
+.feature-scene-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,145,255,0.04), rgba(139,92,246,0.02));
+    pointer-events: none;
+}
+.feature-scene-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(79,145,255,0.25), transparent);
+    pointer-events: none;
+}
+.feature-scene-card-inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card visual elements */
+.fsc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+.fsc-head-brand {
+    font-family: 'DM Serif Display', Georgia, serif;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+}
+.fsc-head-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+.fsc-head-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34,197,94,0.3);
+}
+.fsc-line {
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 0.8rem;
     position: relative;
     overflow: hidden;
 }
-.feature-visual-line::after {
+.fsc-line-s {
+    width: 55%;
+}
+.fsc-line-m {
+    width: 78%;
+}
+.fsc-line-l {
+    width: 92%;
+}
+.fsc-line-xl {
+    width: 100%;
+}
+.fsc-line::after {
     content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(79,144,255,0.48), transparent);
-    animation: shimmer 3.5s ease-in-out infinite;
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(79,145,255,0.3), transparent);
+    animation: shimmer 3s ease-in-out infinite;
 }
-
-/* ── Market Intelligence ── */
-.market-section {
-    padding: 8rem 0;
+.fsc-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.04);
+    margin: 1.2rem 0;
 }
-.market-grid {
+.fsc-metrics {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
-.market-panel {
-    padding: 2.5rem;
-    border-radius: 32px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    backdrop-filter: blur(24px);
-    position: relative;
+.fsc-metric {
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.04);
+    text-align: center;
 }
-.market-panel::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(circle at top right, rgba(96,165,255,0.12), transparent 25%);
-    pointer-events: none;
-}
-.market-title {
+.fsc-metric-val {
     font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 2.4rem;
+    font-size: 1.6rem;
     color: #fff;
-    margin-bottom: 1rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
 }
-.market-copy {
-    color: rgba(255,255,255,0.74);
-    line-height: 1.85;
-    font-size: 1rem;
-    margin-bottom: 1.8rem;
-}
-.market-badge {
-    display: inline-flex;
-    padding: 0.75rem 1.2rem;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.08);
-    color: rgba(255,255,255,0.78);
-    font-size: 0.8rem;
+.fsc-metric-lbl {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
     letter-spacing: 0.12em;
 }
-.market-pill {
-    display: inline-flex; align-items: center; gap: 0.55rem;
-    margin-top: 1rem;
-    padding: 0.85rem 1rem;
-    border-radius: 999px;
-    background: rgba(96,165,255,0.12);
-    color: #dbeafe;
-    font-size: 0.82rem;
+.fsc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    background: rgba(79,145,255,0.06);
+    border: 1px solid rgba(79,145,255,0.1);
+    color: #7ab7ff;
+    font-size: 0.72rem;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
 }
 
-/* ── Workflow */
-.how-section {
-    padding-bottom: 8rem;
+/* ── Stats Section — Cinematic ── */
+.stats-section {
+    padding: 8rem 0;
+    position: relative;
 }
-.how-steps {
+.stats-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.04), transparent 70%);
+    pointer-events: none;
+}
+.stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: stretch;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
 }
-.how-step {
-    padding: 2rem;
-    border-radius: 28px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    backdrop-filter: blur(24px);
+.stat-scene {
+    position: relative;
+    padding: 3rem 2rem;
+    border-radius: 36px;
+    text-align: center;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
 }
-.how-step-num {
-    width: 48px; height: 48px;
-    display: grid; place-items: center;
+.stat-scene:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(79,145,255,0.15);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3), 0 0 40px rgba(79,145,255,0.06);
+}
+.stat-scene-glow {
+    position: absolute;
+    width: 200px; height: 200px;
     border-radius: 50%;
-    background: rgba(79,145,255,0.16);
-    color: #fff;
-    font-weight: 700;
-    margin-bottom: 1.25rem;
+    top: -60px; right: -60px;
+    filter: blur(60px);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
 }
-.how-step-title {
-    font-size: 1.05rem;
+.stat-scene:nth-child(1) .stat-scene-glow {
+    background: radial-gradient(circle, rgba(59,130,246,0.12), transparent 70%);
+}
+.stat-scene:nth-child(2) .stat-scene-glow {
+    background: radial-gradient(circle, rgba(139,92,246,0.1), transparent 70%);
+}
+.stat-scene:nth-child(3) .stat-scene-glow {
+    background: radial-gradient(circle, rgba(59,130,246,0.1), transparent 70%);
+}
+.stat-scene:nth-child(4) .stat-scene-glow {
+    background: radial-gradient(circle, rgba(168,85,247,0.1), transparent 70%);
+}
+.stat-scene-inner {
+    position: relative; z-index: 1;
+}
+.stat-scene-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+.stat-scene-value {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 3rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+}
+.stat-scene-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+}
+.stat-scene-bar {
+    height: 2px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.stat-scene-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    position: relative;
+}
+.stat-scene:nth-child(1) .stat-scene-bar-fill {
+    width: 88%;
+    background: linear-gradient(90deg, #4f91ff, #7ab7ff);
+}
+.stat-scene:nth-child(2) .stat-scene-bar-fill {
+    width: 76%;
+    background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+}
+.stat-scene:nth-child(3) .stat-scene-bar-fill {
+    width: 92%;
+    background: linear-gradient(90deg, #4f91ff, #60a5fa);
+}
+.stat-scene:nth-child(4) .stat-scene-bar-fill {
+    width: 100%;
+    background: linear-gradient(90deg, #a855f7, #c084fc);
+}
+.stat-scene-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════
+   HOW IT WORKS — CINEMATIC
+   ═══════════════════════════════════ */
+.how-section {
+    padding: 8rem 0;
+    position: relative;
+}
+.how-section::before {
+    content: '';
+    position: absolute;
+    top: 20%; left: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(59,130,246,0.04), transparent 70%);
+    pointer-events: none;
+}
+.how-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+.how-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    color: #fff;
+    letter-spacing: -0.04em;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+.how-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.35);
+    max-width: 480px;
+    margin: 0 auto;
+}
+.how-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+    position: relative;
+}
+.how-timeline-connector {
+    position: absolute;
+    top: 3rem;
+    left: 8%;
+    right: 8%;
+    height: 1.5px;
+    background: linear-gradient(90deg,
+        rgba(79,145,255,0.3),
+        rgba(139,92,246,0.2),
+        rgba(79,145,255,0.1),
+        transparent
+    );
+    pointer-events: none;
+}
+.how-timeline-step {
+    padding: 2.5rem 2rem;
+    border-radius: 32px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+}
+.how-timeline-step:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(79,145,255,0.1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+}
+.how-timeline-step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(79,145,255,0.08);
+    border: 1px solid rgba(79,145,255,0.15);
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+.how-timeline-step:hover .how-timeline-step-num {
+    background: rgba(79,145,255,0.18);
+    border-color: rgba(79,145,255,0.3);
+    box-shadow: 0 0 30px rgba(79,145,255,0.15);
+}
+.how-timeline-step-title {
+    font-size: 1.1rem;
     font-weight: 700;
     color: #fff;
     margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
 }
-.how-step-desc {
-    font-size: 0.92rem;
-    line-height: 1.75;
-    color: rgba(255,255,255,0.72);
+.how-timeline-step-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+}
+.how-timeline-step-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.4;
 }
 
 /* ── Output preview */
@@ -712,19 +1050,25 @@ header[data-testid="stHeader"] { display: none; }
 @media (max-width: 1200px) {
     .hero-row { grid-template-columns: 1fr; }
     .hero-right { justify-content: center; }
-    .feature-card, .preview-card { grid-template-columns: 1fr; }
     .hero-card-meta { grid-template-columns: 1fr; }
-    .market-grid { grid-template-columns: 1fr; }
-    .how-steps { grid-template-columns: 1fr 1fr; }
+    .feature-scene-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .feature-scene:nth-child(even) .feature-scene-inner { direction: ltr; }
+    .feature-scene { padding: 3rem 2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .how-timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .how-timeline-connector { display: none; }
 }
-@media (max-width: 860px) {
-    .section-inner { padding: 0 1.5rem; }
-    .hero-title { font-size: clamp(3.5rem, 12vw, 5rem); }
-    .hero-actions { flex-direction: column; align-items: stretch; }
-    .hero-card { min-height: auto; }
-    .feature-card { padding: 2rem; }
-    .market-panel, .how-step, .preview-artifact { padding: 1.8rem; }
-    .how-steps { grid-template-columns: 1fr; }
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.2rem; }
+    .hero-card { padding: 1.8rem; }
+    .hero-card-title { font-size: 1.8rem; }
+    .feature-scene { padding: 2rem 1.5rem; border-radius: 28px; min-height: auto; }
+    .feature-scene-title { font-size: 1.8rem; }
+    .stats-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .how-timeline { grid-template-columns: 1fr; }
+    .fsc-metrics { grid-template-columns: 1fr; gap: 0.5rem; }
+    .section-inner { padding: 0 1rem; }
 }
 @media (max-width: 640px) {
     .hero-sub { font-size: 0.98rem; line-height: 1.9; }
@@ -771,63 +1115,7 @@ header[data-testid="stHeader"] { display: none; }
 /* ═══════════════════════════════════
    SECTION 4 — HOW IT WORKS
    ═══════════════════════════════════ */
-.how-section {
-    padding: 8rem 0;
-    position: relative;
-}
-.how-header {
-    text-align: center; margin-bottom: 4rem;
-}
-.how-title {
-    font-family: 'DM Serif Display', Georgia, serif;
-    font-size: 2.8rem; color: #fff; letter-spacing: -0.8px;
-    margin-bottom: 1rem;
-}
-.how-sub {
-    font-size: 1rem; color: rgba(255,255,255,0.35);
-    max-width: 500px; margin: 0 auto;
-}
-.how-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-    position: relative;
-}
-.how-steps::before {
-    content: '';
-    position: absolute; top: 2.5rem; left: 10%; right: 10%;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3));
-}
-.how-step {
-    padding: 2rem;
-    text-align: center;
-    position: relative;
-    transition: all 0.4s ease;
-}
-.how-step:hover {
-    transform: translateY(-4px);
-    border-color: rgba(59,130,246,0.1);
-}
-.how-step-num {
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.25rem;
-    font-size: 0.9rem; font-weight: 700; color: #fff;
-    background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2));
-    border: 1px solid rgba(255,255,255,0.06);
-    position: relative;
-    z-index: 1;
-}
-.how-step-title {
-    font-size: 1rem; font-weight: 600; color: #fff;
-    margin-bottom: 0.5rem;
-}
-.how-step-desc {
-    font-size: 0.8rem; line-height: 1.6;
-    color: rgba(255,255,255,0.35);
-}
+/* ── How It Works timeline uses CSS above ── */
 
 /* ═══════════════════════════════════
    SECTION 5 — TOOL / GENERATOR
@@ -1349,24 +1637,16 @@ header[data-testid="stHeader"] { display: none; }
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-    .hero-row { grid-template-columns: 1fr; gap: 2rem; }
     .hero-title { font-size: 2.8rem; }
     .hero-right { max-width: 500px; margin: 0 auto; }
-    .feature-card { grid-template-columns: 1fr; }
-    .feature-card.reversed { direction: ltr; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .how-steps { grid-template-columns: repeat(2, 1fr); }
-    .how-steps::before { display: none; }
     .testimonials-grid { grid-template-columns: 1fr; }
     .quick-grid { grid-template-columns: repeat(2, 1fr); }
-    .tool-section-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
     .hero-title { font-size: 2rem; }
     .section-inner { padding: 0 1.25rem; }
-    .feature-card { padding: 1.5rem; }
     .stats-grid { grid-template-columns: 1fr; }
-    .how-steps { grid-template-columns: 1fr; }
     .cta-title { font-size: 2.2rem; }
     .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
     .quick-grid { grid-template-columns: 1fr; }
@@ -1468,185 +1748,167 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ════════════════════════════════════════════
-# FEATURES
+# FEATURES — CINEMATIC SCENES
 # ════════════════════════════════════════════
-st.markdown("""
+html_features = '''
 <section class="section features-section" id="features">
-    <div class="section-inner">
-        <div style="text-align:center;margin-bottom:4rem">
-            <div class="section-label">
-                <span class="section-label-dot"></span>
-                Capabilities
-            </div>
-            <h2 class="how-title">Editorial Intelligence<br>Redesigned</h2>
-        </div>
-        <div class="features-grid">
-            <!-- Feature 1 -->
-            <div class="glass feature-card">
-                <div class="feature-content">
-                    <div class="feature-label">Real-time Research</div>
-                    <h3 class="feature-title">Live Web Intelligence<br><em>at Your Command</em></h3>
-                    <p class="feature-desc">Firecrawl-powered search engine delivers the most relevant and current information on any topic — instantly.</p>
-                    <ul class="feature-list">
-                        <li>Multi-source research aggregation</li>
-                        <li>Smart ranking and relevance scoring</li>
-                        <li>Time-range filtered discovery</li>
-                    </ul>
-                </div>
-                <div class="feature-visual">
-                    <div class="feature-glass-box">
-                        <div class="feature-visual-title">Live Research Feed</div>
-                        <div class="feature-visual-line"></div>
-                        <div class="feature-visual-line"></div>
-                        <div class="feature-visual-line"></div>
-                        <div class="feature-visual-line"></div>
-                        <div class="feature-visual-line"></div>
-                        <div style="display:flex;gap:0.5rem;margin-top:1rem;align-items:center">
-                            <span style="font-size:0.65rem;color:rgba(255,255,255,0.2)">◆ 8 sources</span>
-                            <span style="font-size:0.65rem;color:rgba(255,255,255,0.2)">◆ Real-time</span>
-                            <span style="font-size:0.65rem;color:#60a5fa">● Live</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="section-inner">
 
-            <!-- Feature 2 -->
-            <div class="glass feature-card reversed">
-                <div class="feature-content">
-                    <div class="feature-label">Frontier Intelligence</div>
-                    <h3 class="feature-title">70B-Parameter<br><em>Language Mastery</em></h3>
-                    <p class="feature-desc">Powered by Nebius AI's Llama 3.3 70B — a model capable of nuanced analysis, structured journalism, and long-form composition.</p>
-                    <ul class="feature-list">
-                        <li>Premium editorial tone and structure</li>
-                        <li>Multi-section newspaper format</li>
-                        <li>1500-2500 words per edition</li>
-                    </ul>
-                </div>
-                <div class="feature-visual">
-                    <div class="feature-glass-box">
-                        <div class="feature-visual-title">Model Intelligence</div>
-                        <div style="display:flex;gap:1rem;margin-top:0.5rem">
-                            <div style="flex:1">
-                                <div style="font-size:2rem;font-weight:700;color:#fff;font-family:'DM Serif Display',serif">70B</div>
-                                <div style="font-size:0.65rem;color:rgba(255,255,255,0.2)">Parameters</div>
-                            </div>
-                            <div style="flex:1">
-                                <div style="font-size:2rem;font-weight:700;color:#fff;font-family:'DM Serif Display',serif">128K</div>
-                                <div style="font-size:0.65rem;color:rgba(255,255,255,0.2)">Context Window</div>
-                            </div>
-                            <div style="flex:1">
-                                <div style="font-size:2rem;font-weight:700;color:#fff;font-family:'DM Serif Display',serif">2K+</div>
-                                <div style="font-size:0.65rem;color:rgba(255,255,255,0.2)">Words/Output</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<div class="feature-scene">
+<div class="feature-scene-glow feature-scene-glow-1"></div>
+<div class="feature-scene-glow feature-scene-glow-2"></div>
+<div class="feature-scene-inner">
+<div class="feature-scene-content">
+<div class="feature-scene-badge"><span class="feature-scene-badge-dot"></span> Real-time Intelligence</div>
+<h2 class="feature-scene-title">Live Web Research<br><em>at the Speed of Thought</em></h2>
+<p class="feature-scene-desc">Every edition begins with a live, multi-source research pass powered by Firecrawl. Our search engine scans the web for the most relevant and current information — in seconds.</p>
+<div class="feature-scene-items">
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> Multi-source aggregation across news, blogs, and reports</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> Smart ranking with contextual relevance scoring</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> Time-range filtered discovery for up-to-the-minute results</div>
+</div>
+<div class="feature-scene-quote">"The research layer transforms raw data into editorial-grade intelligence before a single word is written."</div>
+</div>
+<div class="feature-scene-visual">
+<div class="feature-scene-card">
+<div class="feature-scene-card-inner">
+<div class="fsc-head"><span class="fsc-head-brand">Live Research Console</span><span class="fsc-head-status"><span class="fsc-head-dot"></span> Scanning 8 sources</span></div>
+<div class="fsc-line fsc-line-xl"></div>
+<div class="fsc-line fsc-line-l"></div>
+<div class="fsc-line fsc-line-m"></div>
+<div class="fsc-line fsc-line-s"></div>
+<div class="fsc-divider"></div>
+<div class="fsc-line fsc-line-xl"></div>
+<div class="fsc-line fsc-line-l"></div>
+<div style="display:flex;gap:0.5rem;margin-top:1.2rem;flex-wrap:wrap">
+<span class="fsc-tag">&#x25C6; Forbes</span>
+<span class="fsc-tag">&#x25C6; TechCrunch</span>
+<span class="fsc-tag">&#x25C6; Reuters</span>
+<span class="fsc-tag">&#x25C6; Nature</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
-            <!-- Feature 3 -->
-            <div class="glass feature-card">
-                <div class="feature-content">
-                    <div class="feature-label">Editorial Design</div>
-                    <h3 class="feature-title">Newspaper-Grade<br><em>Storytelling</em></h3>
-                    <p class="feature-desc">Every edition follows a professional newspaper structure: top story, analysis, briefing, expert commentary, market impact, and more.</p>
-                    <ul class="feature-list">
-                        <li>TOP STORY — lead editorial feature</li>
-                        <li>IN-DEPTH ANALYSIS — expert breakdown</li>
-                        <li>MARKET IMPACT — financial implications</li>
-                        <li>EDITORIAL ANALYSIS — informed perspective</li>
-                    </ul>
-                </div>
-                <div class="feature-visual">
-                    <div class="feature-glass-box">
-                        <div class="feature-visual-title">Edition Structure</div>
-                        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.5rem">
-                            <div style="font-size:0.7rem;color:#60a5fa;font-weight:600">TOP STORY</div>
-                            <div style="font-size:0.7rem;color:rgba(255,255,255,0.3)">IN-DEPTH ANALYSIS</div>
-                            <div style="font-size:0.7rem;color:rgba(255,255,255,0.3)">BRIEFING</div>
-                            <div style="font-size:0.7rem;color:rgba(255,255,255,0.3)">EXPERT COMMENTARY</div>
-                            <div style="font-size:0.7rem;color:rgba(255,255,255,0.3)">MARKET IMPACT</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="feature-scene">
+<div class="feature-scene-glow feature-scene-glow-2"></div>
+<div class="feature-scene-glow feature-scene-glow-3"></div>
+<div class="feature-scene-inner">
+<div class="feature-scene-content">
+<div class="feature-scene-badge"><span class="feature-scene-badge-dot"></span> Frontier Intelligence</div>
+<h2 class="feature-scene-title">70 Billion Parameters<br><em>of Editorial Mastery</em></h2>
+<p class="feature-scene-desc">Powered by Nebius AI&apos;s Llama 3.3 70B — a frontier model capable of nuanced analysis, structured journalism, and long-form composition that rivals human editorial standards.</p>
+<div class="feature-scene-items">
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> Premium editorial tone with consistent narrative voice</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> Multi-section newspaper format with varied structure</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> 1,500–2,500 words of publication-ready content</div>
+</div>
+</div>
+<div class="feature-scene-visual">
+<div class="feature-scene-card">
+<div class="feature-scene-card-inner">
+<div class="fsc-head"><span class="fsc-head-brand">Model Intelligence</span><span class="fsc-head-status"><span class="fsc-head-dot"></span> Active</span></div>
+<div class="fsc-metrics">
+<div class="fsc-metric"><div class="fsc-metric-val">70B</div><div class="fsc-metric-lbl">Parameters</div></div>
+<div class="fsc-metric"><div class="fsc-metric-val">128K</div><div class="fsc-metric-lbl">Context</div></div>
+<div class="fsc-metric"><div class="fsc-metric-val">2K+</div><div class="fsc-metric-lbl">Words</div></div>
+</div>
+<div class="fsc-divider"></div>
+<div class="fsc-line fsc-line-l"></div>
+<div class="fsc-line fsc-line-m"></div>
+<div class="fsc-line fsc-line-s"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="feature-scene">
+<div class="feature-scene-glow feature-scene-glow-1"></div>
+<div class="feature-scene-glow feature-scene-glow-3"></div>
+<div class="feature-scene-inner">
+<div class="feature-scene-content">
+<div class="feature-scene-badge"><span class="feature-scene-badge-dot"></span> Editorial Architecture</div>
+<h2 class="feature-scene-title">Newspaper-Grade<br><em>Storytelling Structure</em></h2>
+<p class="feature-scene-desc">Every edition follows a professional newspaper architecture — from the lead editorial to market intelligence. Each section is designed to inform, analyze, and engage.</p>
+<div class="feature-scene-items">
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> TOP STORY — definitive lead editorial</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> IN-DEPTH ANALYSIS — expert breakdown of implications</div>
+<div class="feature-scene-item"><span class="feature-scene-item-icon">&#x25C8;</span> MARKET IMPACT &amp; GLOBAL OUTLOOK — financial &amp; strategic</div>
+</div>
+</div>
+<div class="feature-scene-visual">
+<div class="feature-scene-card">
+<div class="feature-scene-card-inner">
+<div class="fsc-head"><span class="fsc-head-brand">Edition Structure</span><span class="fsc-head-status"><span class="fsc-head-dot"></span> 8 sections</span></div>
+<div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:28px;background:#4f91ff;border-radius:3px"></span><span style="font-size:0.85rem;color:#fff;font-weight:600">TOP STORY</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:24px;background:rgba(79,145,255,0.3);border-radius:3px"></span><span style="font-size:0.82rem;color:rgba(255,255,255,0.4)">IN-DEPTH ANALYSIS</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:20px;background:rgba(79,145,255,0.2);border-radius:3px"></span><span style="font-size:0.82rem;color:rgba(255,255,255,0.3)">EXPERT COMMENTARY</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:18px;background:rgba(139,92,246,0.2);border-radius:3px"></span><span style="font-size:0.82rem;color:rgba(255,255,255,0.3)">MARKET IMPACT</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:3px;height:16px;background:rgba(139,92,246,0.15);border-radius:3px"></span><span style="font-size:0.82rem;color:rgba(255,255,255,0.25)">TECHNOLOGY &amp; INNOVATION</span></div>
+</div>
+<div class="fsc-divider"></div>
+<div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+<span class="fsc-tag">Lead story</span>
+<span class="fsc-tag">Analysis</span>
+<span class="fsc-tag">Briefing</span>
+<span class="fsc-tag">Outlook</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-""", unsafe_allow_html=True)
+'''
+st.html(html_features)
 
 # ════════════════════════════════════════════
-# STATISTICS
+# STATISTICS — CINEMATIC
 # ════════════════════════════════════════════
-st.markdown("""
+html_stats = '''
 <section class="section stats-section">
-    <div class="section-inner">
-        <div style="text-align:center;margin-bottom:3rem">
-            <div class="section-label">
-                <span class="section-label-dot"></span>
-                Intelligence Metrics
-            </div>
-        </div>
-        <div class="stats-grid">
-            <div class="glass stat-card">
-                <div class="stat-value">70B</div>
-                <div class="stat-label">Model Parameters</div>
-            </div>
-            <div class="glass stat-card">
-                <div class="stat-value">2K+</div>
-                <div class="stat-label">Words Per Edition</div>
-            </div>
-            <div class="glass stat-card">
-                <div class="stat-value">8</div>
-                <div class="stat-label">Newspaper Sections</div>
-            </div>
-            <div class="glass stat-card">
-                <div class="stat-value">∞</div>
-                <div class="stat-label">Topics Explorable</div>
-            </div>
-        </div>
-    </div>
+<div class="section-inner">
+<div style="text-align:center;margin-bottom:3rem">
+<div class="section-label"><span class="section-label-dot"></span> Intelligence Metrics</div>
+</div>
+<div class="stats-grid">
+<div class="stat-scene"><div class="stat-scene-glow"></div><div class="stat-scene-inner"><div class="stat-scene-icon">&#x25C6;</div><div class="stat-scene-value">70B</div><div class="stat-scene-label">Model Parameters</div><div class="stat-scene-bar"><div class="stat-scene-bar-fill"></div></div></div></div>
+<div class="stat-scene"><div class="stat-scene-glow"></div><div class="stat-scene-inner"><div class="stat-scene-icon">&#x25C7;</div><div class="stat-scene-value">2K+</div><div class="stat-scene-label">Words Per Edition</div><div class="stat-scene-bar"><div class="stat-scene-bar-fill"></div></div></div></div>
+<div class="stat-scene"><div class="stat-scene-glow"></div><div class="stat-scene-inner"><div class="stat-scene-icon">&#x25C8;</div><div class="stat-scene-value">8</div><div class="stat-scene-label">Newspaper Sections</div><div class="stat-scene-bar"><div class="stat-scene-bar-fill"></div></div></div></div>
+<div class="stat-scene"><div class="stat-scene-glow"></div><div class="stat-scene-inner"><div class="stat-scene-icon">&#x221E;</div><div class="stat-scene-value">&#x221E;</div><div class="stat-scene-label">Topics Explorable</div><div class="stat-scene-bar"><div class="stat-scene-bar-fill"></div></div></div></div>
+</div>
+</div>
 </section>
-""", unsafe_allow_html=True)
+'''
+st.html(html_stats)
 
 # ════════════════════════════════════════════
-# HOW IT WORKS
+# HOW IT WORKS — CINEMATIC
 # ════════════════════════════════════════════
-st.markdown("""
+html_how = '''
 <section class="section how-section">
-    <div class="section-inner">
-        <div class="how-header">
-            <div class="section-label">
-                <span class="section-label-dot"></span>
-                Workflow
-            </div>
-            <h2 class="how-title">From Topic to Publication</h2>
-            <p class="how-sub">Four seamless steps from idea to a complete newspaper edition.</p>
-        </div>
-        <div class="how-steps">
-            <div class="glass how-step">
-                <div class="how-step-num">01</div>
-                <div class="how-step-title">Research</div>
-                <div class="how-step-desc">Firecrawl searches the web for the most relevant and current sources on your topic.</div>
-            </div>
-            <div class="glass how-step">
-                <div class="how-step-num">02</div>
-                <div class="how-step-title">Analyze</div>
-                <div class="how-step-desc">The AI evaluates findings, identifies key themes, and structures the narrative.</div>
-            </div>
-            <div class="glass how-step">
-                <div class="how-step-num">03</div>
-                <div class="how-step-title">Compose</div>
-                <div class="how-step-desc">A 70B-parameter model writes a full newspaper with premium editorial quality.</div>
-            </div>
-            <div class="glass how-step">
-                <div class="how-step-num">04</div>
-                <div class="how-step-title">Publish</div>
-                <div class="how-step-desc">Download your edition in markdown format — ready to share, print, or publish.</div>
-            </div>
-        </div>
-    </div>
+<div class="section-inner">
+<div class="how-header">
+<div class="section-label"><span class="section-label-dot"></span> Workflow</div>
+<h2 class="how-title">From Topic to Publication</h2>
+<p class="how-sub">Four seamless steps from idea to a complete newspaper edition.</p>
+</div>
+<div class="how-timeline">
+<div class="how-timeline-connector"></div>
+<div class="how-timeline-step"><div class="how-timeline-step-icon">&#x25C8;</div><div class="how-timeline-step-num">01</div><div class="how-timeline-step-title">Research</div><div class="how-timeline-step-desc">Firecrawl searches the web for the most relevant and current sources on your topic.</div></div>
+<div class="how-timeline-step"><div class="how-timeline-step-icon">&#x25C7;</div><div class="how-timeline-step-num">02</div><div class="how-timeline-step-title">Analyze</div><div class="how-timeline-step-desc">The AI evaluates findings, identifies key themes, and structures the narrative.</div></div>
+<div class="how-timeline-step"><div class="how-timeline-step-icon">&#x25C6;</div><div class="how-timeline-step-num">03</div><div class="how-timeline-step-title">Compose</div><div class="how-timeline-step-desc">A 70B-parameter model writes a full newspaper with premium editorial quality.</div></div>
+<div class="how-timeline-step"><div class="how-timeline-step-icon">&#x2726;</div><div class="how-timeline-step-num">04</div><div class="how-timeline-step-title">Publish</div><div class="how-timeline-step-desc">Download your edition in markdown format — ready to share, print, or publish.</div></div>
+</div>
+</div>
 </section>
-""", unsafe_allow_html=True)
+'''
+st.html(html_how)
 
 # ════════════════════════════════════════════
 # TOOL / GENERATOR
